@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AMRAP — Workout Timer Pro</title>
+<title>AMRAP & Workout Pro</title>
 <style>
 /* =========================================================
    RESET & VARIABLES (Dark Theme + Blue/Neon Accents)
@@ -121,7 +121,7 @@ body {
 }
 
 /* =========================================================
-   TIMER SECTION (Vue Entraînement)
+   TIMER SECTION (Vue Entraînement AMRAP)
 ========================================================= */
 .timer-card {
     padding: 24px 20px;
@@ -420,22 +420,44 @@ body {
     background: linear-gradient(135deg, var(--bg-card), #1e293b);
     border: 1px solid var(--border-color);
     border-radius: 24px;
-    padding: 24px;
-    margin-bottom: 20px;
-    position: relative;
-    overflow: hidden;
+    padding: 20px;
+    margin-bottom: 16px;
 }
 
 .home-banner h2 {
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 800;
     margin-bottom: 6px;
 }
 
 .home-banner p {
     color: var(--text-muted);
-    font-size: 13px;
-    margin-bottom: 16px;
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.mode-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.mode-btn {
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-base);
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    text-align: center;
+}
+.mode-btn.active {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
 }
 
 .start-main-btn {
@@ -449,14 +471,86 @@ body {
     font-weight: 800;
     cursor: pointer;
     box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
-    transition: filter 0.2s;
-}
-.start-main-btn:hover {
-    filter: brightness(1.1);
 }
 
 /* =========================================================
-   VUE PARAMÈTRES
+   VUE SÉANCE BRAS (3 Séries jusqu'à l'échec)
+========================================================= */
+.arms-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.arm-exercise-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 16px;
+}
+
+.arm-exercise-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.arm-exercise-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent-neon);
+}
+
+.sets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.set-box {
+    background: var(--bg-base);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+}
+
+.set-box label {
+    display: block;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.set-box input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    text-align: center;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.finish-arms-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 16px;
+    background: #10b981;
+    color: white;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+}
+
+/* =========================================================
+   VUE PARAMÈTRES & HISTORIQUE
 ========================================================= */
 .settings-group {
     background: var(--bg-card);
@@ -478,10 +572,6 @@ body {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 12px;
-}
-
-.setting-row:last-child {
-    margin-bottom: 0;
 }
 
 .setting-row label {
@@ -512,13 +602,7 @@ body {
     cursor: pointer;
     margin-top: 10px;
 }
-.save-settings-btn:hover {
-    background: var(--blue-hover);
-}
 
-/* =========================================================
-   VUE HISTORIQUE
-========================================================= */
 .history-list {
     display: flex;
     flex-direction: column;
@@ -551,7 +635,7 @@ body {
 }
 
 .history-score .val {
-    font-size: 20px;
+    font-size: 16px;
     font-weight: 800;
     color: var(--accent-neon);
 }
@@ -597,7 +681,6 @@ body {
     cursor: pointer;
     font-size: 11px;
     font-weight: 600;
-    transition: color 0.2s;
     width: 33.33%;
 }
 
@@ -663,7 +746,7 @@ body {
 }
 
 .final-score {
-    font-size: 52px;
+    font-size: 42px;
     color: var(--accent-neon);
     font-weight: 800;
     line-height: 1;
@@ -687,10 +770,6 @@ body {
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    transition: background 0.2s;
-}
-.close-finish:hover {
-    background: var(--blue-hover);
 }
 </style>
 </head>
@@ -703,7 +782,7 @@ body {
             <div class="logo">A</div>
             <div class="brand-text">
                 <h1>AMRAP Pro</h1>
-                <p>20-Min Workout Engine</p>
+                <p>Workout Tracker</p>
             </div>
         </div>
         <button class="settings-btn" id="settingsBtn" onclick="switchView('settings')" title="Paramètres">⚙</button>
@@ -712,47 +791,51 @@ body {
     <!-- ================= VUE 1 : ACCUEIL ================= -->
     <div class="view active" id="viewHome">
         <div class="home-banner">
-            <h2>Prêt à transpirer ? 💪</h2>
-            <p>Session du jour : 20 minutes max de tours selon ton circuit personnalisé.</p>
-            <button class="start-main-btn" onclick="switchView('workout')">Lancer la séance</button>
+            <h2>Choisis ta séance 🎯</h2>
+            <p>Sélectionne ton type d'entraînement pour aujourd'hui :</p>
+            
+            <div class="mode-selector">
+                <button class="mode-btn active" id="btnModeAmrap" onclick="selectWorkoutMode('amrap')">AMRAP (20 min)</button>
+                <button class="mode-btn" id="btnModeArms" onclick="selectWorkoutMode('arms')">Séance Bras (3x Échec)</button>
+            </div>
+
+            <button class="start-main-btn" onclick="startSelectedWorkout()">Lancer la séance</button>
         </div>
 
-        <section class="card workout-card">
-            <div class="section-title">
-                <span>▣</span> Circuit (1 Tour)
-            </div>
+        <section class="card workout-card" id="previewAmrap">
+            <div class="section-title"><span>▣</span> Circuit AMRAP (1 Tour)</div>
             <div class="exercise-list">
                 <div class="exercise">
-                    <div class="exercise-left">
-                        <div class="exercise-icon">↑</div>
-                        <span class="exercise-name">Tractions</span>
-                    </div>
+                    <div class="exercise-left"><div class="exercise-icon">↑</div><span class="exercise-name">Tractions</span></div>
                     <span class="exercise-value" id="displayPullups">3</span>
                 </div>
                 <div class="exercise">
-                    <div class="exercise-left">
-                        <div class="exercise-icon">⚡</div>
-                        <span class="exercise-name">Pompes</span>
-                    </div>
+                    <div class="exercise-left"><div class="exercise-icon">⚡</div><span class="exercise-name">Pompes</span></div>
                     <span class="exercise-value" id="displayPushups">6</span>
                 </div>
                 <div class="exercise">
-                    <div class="exercise-left">
-                        <div class="exercise-icon">◆</div>
-                        <span class="exercise-name">Squats</span>
-                    </div>
+                    <div class="exercise-left"><div class="exercise-icon">◆</div><span class="exercise-name">Squats</span></div>
                     <span class="exercise-value" id="displaySquats">9</span>
                 </div>
             </div>
         </section>
+
+        <section class="card workout-card" id="previewArms" style="display: none;">
+            <div class="section-title"><span>💪</span> Circuit Bras (3 Séries / Échec)</div>
+            <div class="exercise-list">
+                <div class="exercise"><div class="exercise-left"><div class="exercise-icon">💪</div><span class="exercise-name">Curl Biceps</span></div><span class="exercise-value">3 x Échec</span></div>
+                <div class="exercise"><div class="exercise-left"><div class="exercise-icon">🔄</div><span class="exercise-name">Wrist Rotations</span></div><span class="exercise-value">3 x Échec</span></div>
+                <div class="exercise"><div class="exercise-left"><div class="exercise-icon">🔻</div><span class="exercise-name">Triceps Kickback</span></div><span class="exercise-value">3 x Échec</span></div>
+                <div class="exercise"><div class="exercise-left"><div class="exercise-icon">🔨</div><span class="exercise-name">Hammer Curl</span></div><span class="exercise-value">3 x Échec</span></div>
+                <div class="exercise"><div class="exercise-left"><div class="exercise-icon">📌</div><span class="exercise-name">Overhead Extension</span></div><span class="exercise-value">3 x Échec</span></div>
+            </div>
+        </section>
     </div>
 
-    <!-- ================= VUE 2 : ENTRAÎNEMENT ================= -->
-    <div class="view" id="viewWorkout">
+    <!-- ================= VUE 2A : ENTRAÎNEMENT AMRAP ================= -->
+    <div class="view" id="viewWorkoutAmrap">
         <section class="card timer-card">
-            <div class="timer-label">
-                <span>⏱</span> Temps Restant
-            </div>
+            <div class="timer-label"><span>⏱</span> Temps Restant</div>
             <div class="timer-circle">
                 <svg viewBox="0 0 100 100">
                     <circle class="circle-bg" cx="50" cy="50" r="43"></circle>
@@ -763,9 +846,7 @@ body {
                     <div class="time-label">SUR 20:00</div>
                 </div>
             </div>
-            <div class="sound-status" id="soundStatus">
-                🔊 Prêt pour l'effort
-            </div>
+            <div class="sound-status" id="soundStatus">🔊 Prêt pour l'effort</div>
         </section>
 
         <section class="card stats-grid">
@@ -785,69 +866,56 @@ body {
             <button class="control primary" id="startButton">▶ Démarrer</button>
             <button class="control" id="resetButton">↻ Reset</button>
         </section>
+    </div>
 
-        <div class="footer">
-            🔊 Annonce vocale de chaque minute & bips actifs
-        </div>
+    <!-- ================= VUE 2B : SÉANCE BRAS ================= -->
+    <div class="view" id="viewWorkoutArms">
+        <div class="section-title" style="margin-bottom: 12px;"><span>💪</span> Note tes répétitions (Jusqu'à l'échec)</div>
+        <div class="arms-container" id="armsContainer"></div>
+        <button class="finish-arms-btn" onclick="finishArmsWorkout()">✓ Terminer la séance bras</button>
     </div>
 
     <!-- ================= VUE 3 : PARAMÈTRES ================= -->
     <div class="view" id="viewSettings">
-        <div class="section-title" style="margin-bottom: 16px;">
-            <span>⚙</span> Configuration du Circuit
-        </div>
+        <div class="section-title" style="margin-bottom: 16px;"><span>⚙</span> Configuration AMRAP</div>
         <div class="settings-group">
             <h3>Répétitions par tour</h3>
-            <div class="setting-row">
-                <label>Tractions</label>
-                <input type="number" id="inputPullups" value="3" min="1">
-            </div>
-            <div class="setting-row">
-                <label>Pompes</label>
-                <input type="number" id="inputPushups" value="6" min="1">
-            </div>
-            <div class="setting-row">
-                <label>Squats</label>
-                <input type="number" id="inputSquats" value="9" min="1">
-            </div>
+            <div class="setting-row"><label>Tractions</label><input type="number" id="inputPullups" value="3" min="1"></div>
+            <div class="setting-row"><label>Pompes</label><input type="number" id="inputPushups" value="6" min="1"></div>
+            <div class="setting-row"><label>Squats</label><input type="number" id="inputSquats" value="9" min="1"></div>
             <button class="save-settings-btn" onclick="saveSettings()">Enregistrer</button>
         </div>
     </div>
 
     <!-- ================= VUE 4 : HISTORIQUE ================= -->
     <div class="view" id="viewHistory">
-        <div class="section-title" style="margin-bottom: 16px;">
-            <span>📅</span> Historique des séances
-        </div>
+        <div class="section-title" style="margin-bottom: 16px;"><span>📅</span> Historique des séances</div>
         <div class="history-list" id="historyList"></div>
     </div>
 
     <!-- ================= BARRE DE NAVIGATION INFÉRIEURE ================= -->
     <nav class="bottom-nav">
         <button class="nav-item active" onclick="switchView('home')" id="navHome">
-            <span class="icon">🏠</span>
-            <span>Accueil</span>
+            <span class="icon">🏠</span><span>Accueil</span>
         </button>
         <button class="nav-item" onclick="switchView('workout')" id="navWorkout">
-            <span class="icon">⏱</span>
-            <span>Entraînement</span>
+            <span class="icon">⏱</span><span>Entraînement</span>
         </button>
         <button class="nav-item" onclick="switchView('history')" id="navHistory">
-            <span class="icon">📊</span>
-            <span>Historique</span>
+            <span class="icon">📊</span><span>Historique</span>
         </button>
     </nav>
 </div>
 
-<!-- FINISH POPUP -->
+<!-- FINISH MODAL -->
 <div class="finish-message" id="finishMessage">
     <div class="finish-box">
         <div class="finish-icon">🏆</div>
         <h2>Séance terminée !</h2>
         <p>Enregistrée avec succès dans ton historique.</p>
         <div class="final-score" id="finalScore">0</div>
-        <div class="final-label">TOURS COMPLÉTÉS</div>
-        <button class="close-finish" id="closeFinish">VOIR L'HISTORIQUE</button>
+        <div class="final-label" id="finalLabel">RÉSULTAT</div>
+        <button class="close-finish" id="closeFinish" onclick="closeFinishModal()">VOIR L'HISTORIQUE</button>
     </div>
 </div>
 
@@ -858,15 +926,33 @@ let rounds = 0;
 let timerInterval = null;
 let isRunning = false;
 let audioContext = null;
+let currentMode = 'amrap';
 
-// Configuration des répétitions
+const armExercisesList = [
+    { id: 'curl', name: 'Curl Biceps', icon: '💪' },
+    { id: 'wrist', name: 'Wrist Rotations', icon: '🔄' },
+    { id: 'kickback', name: 'Triceps Kickback', icon: '🔻' },
+    { id: 'hammer', name: 'Hammer Curl', icon: '🔨' },
+    { id: 'overhead', name: 'Overhead Extension', icon: '📌' }
+];
+
 let workoutConfig = JSON.parse(localStorage.getItem('amrap_config')) || {
     pullups: 3,
     pushups: 6,
     squats: 9
 };
 
-// Éléments DOM
+// Initialisation de l'historique avec les 15 tours demandés si vide
+if (!localStorage.getItem('amrap_history')) {
+    const initialHistory = [{
+        date: "11 août 2026 à 14:30",
+        type: "AMRAP",
+        score: "15 tours",
+        details: "3T / 6P / 9S"
+    }];
+    localStorage.setItem('amrap_history', JSON.stringify(initialHistory));
+}
+
 const timerElement = document.getElementById("timer");
 const roundElement = document.getElementById("roundCount");
 const addRoundButton = document.getElementById("addRound");
@@ -876,14 +962,14 @@ const resetButton = document.getElementById("resetButton");
 const progressCircle = document.getElementById("progressCircle");
 const finishMessage = document.getElementById("finishMessage");
 const finalScore = document.getElementById("finalScore");
-const closeFinish = document.getElementById("closeFinish");
+const finalLabel = document.getElementById("finalLabel");
 const soundStatus = document.getElementById("soundStatus");
 const historyList = document.getElementById("historyList");
+const armsContainer = document.getElementById("armsContainer");
 
 const inputPullups = document.getElementById("inputPullups");
 const inputPushups = document.getElementById("inputPushups");
 const inputSquats = document.getElementById("inputSquats");
-
 const displayPullups = document.getElementById("displayPullups");
 const displayPushups = document.getElementById("displayPushups");
 const displaySquats = document.getElementById("displaySquats");
@@ -892,7 +978,6 @@ function initSettingsUI() {
     inputPullups.value = workoutConfig.pullups;
     inputPushups.value = workoutConfig.pushups;
     inputSquats.value = workoutConfig.squats;
-
     displayPullups.textContent = workoutConfig.pullups;
     displayPushups.textContent = workoutConfig.pushups;
     displaySquats.textContent = workoutConfig.squats;
@@ -909,6 +994,42 @@ function saveSettings() {
     switchView('home');
 }
 
+function renderArmsInputs() {
+    armsContainer.innerHTML = armExercisesList.map(ex => `
+        <div class="arm-exercise-card">
+            <div class="arm-exercise-header">
+                <span class="arm-exercise-title">${ex.icon} ${ex.name}</span>
+            </div>
+            <div class="sets-grid">
+                <div class="set-box">
+                    <label>Série 1</label>
+                    <input type="number" placeholder="Reps" id="${ex.id}_set1">
+                </div>
+                <div class="set-box">
+                    <label>Série 2</label>
+                    <input type="number" placeholder="Reps" id="${ex.id}_set2">
+                </div>
+                <div class="set-box">
+                    <label>Série 3</label>
+                    <input type="number" placeholder="Reps" id="${ex.id}_set3">
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function selectWorkoutMode(mode) {
+    currentMode = mode;
+    document.getElementById('btnModeAmrap').classList.toggle('active', mode === 'amrap');
+    document.getElementById('btnModeArms').classList.toggle('active', mode === 'arms');
+    document.getElementById('previewAmrap').style.display = mode === 'amrap' ? 'block' : 'none';
+    document.getElementById('previewArms').style.display = mode === 'arms' ? 'block' : 'none';
+}
+
+function startSelectedWorkout() {
+    switchView('workout');
+}
+
 const radius = 43;
 const circumference = 2 * Math.PI * radius;
 progressCircle.style.strokeDasharray = circumference;
@@ -922,8 +1043,12 @@ function switchView(viewName) {
         document.getElementById('viewHome').classList.add('active');
         document.getElementById('navHome').classList.add('active');
     } else if (viewName === 'workout') {
-        document.getElementById('viewWorkout').classList.add('active');
         document.getElementById('navWorkout').classList.add('active');
+        if (currentMode === 'amrap') {
+            document.getElementById('viewWorkoutAmrap').classList.add('active');
+        } else {
+            document.getElementById('viewWorkoutArms').classList.add('active');
+        }
     } else if (viewName === 'history') {
         document.getElementById('viewHistory').classList.add('active');
         document.getElementById('navHistory').classList.add('active');
@@ -968,17 +1093,13 @@ function beep(frequency = 800, duration = 0.12) {
     initAudio();
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
-
     oscillator.type = "sine";
     oscillator.frequency.value = frequency;
-
     gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.25, audioContext.currentTime + 0.01);
     gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + duration);
-
     oscillator.connect(gain);
     gain.connect(audioContext.destination);
-
     oscillator.start();
     oscillator.stop(audioContext.currentTime + duration);
 }
@@ -1000,9 +1121,7 @@ function finishSound() {
 }
 
 function vibrate(pattern) {
-    if ("vibrate" in navigator) {
-        navigator.vibrate(pattern);
-    }
+    if ("vibrate" in navigator) navigator.vibrate(pattern);
 }
 
 function startWorkout() {
@@ -1015,7 +1134,6 @@ function startWorkout() {
         timeLeft--;
         updateUI();
 
-        // Annonce vocale à chaque minute pile (de 19 jusqu'à 1)
         if (timeLeft > 0 && timeLeft % 60 === 0) {
             const minutesLeft = timeLeft / 60;
             speakText(minutesLeft.toString());
@@ -1035,7 +1153,7 @@ function startWorkout() {
         }
 
         if (timeLeft <= 0) {
-            finishWorkout();
+            finishAmrapWorkout();
         }
     }, 1000);
 }
@@ -1048,7 +1166,7 @@ function pauseWorkout() {
     soundStatus.textContent = "⏸ Minuteur en pause";
 }
 
-function finishWorkout() {
+function finishAmrapWorkout() {
     clearInterval(timerInterval);
     isRunning = false;
     timeLeft = 0;
@@ -1056,9 +1174,11 @@ function finishWorkout() {
     startButton.disabled = true;
     addRoundButton.disabled = true;
     startButton.innerHTML = "✓ Terminé";
-    finalScore.textContent = rounds;
     
-    saveToHistory(rounds);
+    finalScore.textContent = rounds + " tours";
+    finalLabel.textContent = "TOURS COMPLÉTÉS";
+    
+    saveToHistory('AMRAP', rounds + " tours", `${workoutConfig.pullups}T / ${workoutConfig.pushups}P / ${workoutConfig.squats}S`);
 
     finishMessage.classList.add("show");
     finishSound();
@@ -1089,16 +1209,25 @@ function resetWorkout() {
     updateUI();
 }
 
+function finishArmsWorkout() {
+    saveToHistory('Séance Bras', 'Validée', '3 séries / Échec');
+    finalScore.textContent = "💪";
+    finalLabel.textContent = "SÉANCE BRAS VALIDÉE";
+    finishMessage.classList.add("show");
+    finishSound();
+    speakText("Séance bras validée");
+}
+
 startButton.addEventListener("click", startWorkout);
 pauseButton.addEventListener("click", pauseWorkout);
 resetButton.addEventListener("click", resetWorkout);
 
-closeFinish.addEventListener("click", () => {
+function closeFinishModal() {
     finishMessage.classList.remove("show");
     switchView('history');
-});
+}
 
-function saveToHistory(totalRounds) {
+function saveToHistory(type, score, details) {
     const history = JSON.parse(localStorage.getItem('amrap_history') || '[]');
     const now = new Date();
     const options = { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' };
@@ -1106,8 +1235,9 @@ function saveToHistory(totalRounds) {
 
     history.unshift({
         date: dateFormatted,
-        rounds: totalRounds,
-        config: `${workoutConfig.pullups}T / ${workoutConfig.pushups}P / ${workoutConfig.squats}S`
+        type: type,
+        score: score,
+        details: details
     });
 
     localStorage.setItem('amrap_history', JSON.stringify(history));
@@ -1124,18 +1254,19 @@ function renderHistory() {
     historyList.innerHTML = history.map(item => `
         <div class="history-item">
             <div class="history-info">
-                <h4>Circuit (${item.config || 'Standard'})</h4>
+                <h4>${item.type} (${item.details})</h4>
                 <p>${item.date}</p>
             </div>
             <div class="history-score">
-                <div class="val">${item.rounds}</div>
-                <div class="lbl">Tours</div>
+                <div class="val">${item.score}</div>
+                <div class="lbl">Résultat</div>
             </div>
         </div>
     `).join('');
 }
 
 initSettingsUI();
+renderArmsInputs();
 updateUI();
 </script>
 </body>
