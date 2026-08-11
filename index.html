@@ -787,7 +787,7 @@ body {
         </section>
 
         <div class="footer">
-            🔊 Active le son pour profiter des alertes dynamiques
+            🔊 Annonce vocale de chaque minute & bips actifs
         </div>
     </div>
 
@@ -859,7 +859,7 @@ let timerInterval = null;
 let isRunning = false;
 let audioContext = null;
 
-// Configuration des répétitions (valeurs par défaut: 3, 6, 9)
+// Configuration des répétitions
 let workoutConfig = JSON.parse(localStorage.getItem('amrap_config')) || {
     pullups: 3,
     pushups: 6,
@@ -880,17 +880,14 @@ const closeFinish = document.getElementById("closeFinish");
 const soundStatus = document.getElementById("soundStatus");
 const historyList = document.getElementById("historyList");
 
-// Champs Paramètres
 const inputPullups = document.getElementById("inputPullups");
 const inputPushups = document.getElementById("inputPushups");
 const inputSquats = document.getElementById("inputSquats");
 
-// Affichage Accueil
 const displayPullups = document.getElementById("displayPullups");
 const displayPushups = document.getElementById("displayPushups");
 const displaySquats = document.getElementById("displaySquats");
 
-// Initialisation des champs avec les valeurs sauvegardées
 function initSettingsUI() {
     inputPullups.value = workoutConfig.pullups;
     inputPushups.value = workoutConfig.pushups;
@@ -912,15 +909,11 @@ function saveSettings() {
     switchView('home');
 }
 
-// Gestion du cercle SVG
 const radius = 43;
 const circumference = 2 * Math.PI * radius;
 progressCircle.style.strokeDasharray = circumference;
 progressCircle.style.strokeDashoffset = 0;
 
-/* =========================================================
-   GESTION DES VUES
-========================================================= */
 function switchView(viewName) {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -940,9 +933,6 @@ function switchView(viewName) {
     }
 }
 
-/* =========================================================
-   FORMAT & UI TIMER
-========================================================= */
 function formatTime(seconds) {
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
@@ -965,9 +955,6 @@ function updateUI() {
     }
 }
 
-/* =========================================================
-   AUDIO & VIBRATIONS
-========================================================= */
 function initAudio() {
     if (!audioContext) {
         audioContext = new (window.AudioContext || window.webkitAudioContext)();
@@ -996,6 +983,16 @@ function beep(frequency = 800, duration = 0.12) {
     oscillator.stop(audioContext.currentTime + duration);
 }
 
+function speakText(text) {
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'fr-FR';
+        utterance.rate = 1.1;
+        window.speechSynthesis.speak(utterance);
+    }
+}
+
 function finishSound() {
     beep(600, .18);
     setTimeout(() => beep(800, .18), 180);
@@ -1008,9 +1005,6 @@ function vibrate(pattern) {
     }
 }
 
-/* =========================================================
-   MÉCANIQUE DU MINUTEUR
-========================================================= */
 function startWorkout() {
     if (isRunning || timeLeft <= 0) return;
     initAudio();
@@ -1020,6 +1014,13 @@ function startWorkout() {
     timerInterval = setInterval(() => {
         timeLeft--;
         updateUI();
+
+        // Annonce vocale à chaque minute pile (de 19 jusqu'à 1)
+        if (timeLeft > 0 && timeLeft % 60 === 0) {
+            const minutesLeft = timeLeft / 60;
+            speakText(minutesLeft.toString());
+            soundStatus.textContent = `🗣 ${minutesLeft} minutes restantes`;
+        }
 
         if (timeLeft === 30) {
             beep(700, .25);
@@ -1061,6 +1062,7 @@ function finishWorkout() {
 
     finishMessage.classList.add("show");
     finishSound();
+    speakText("Séance terminée");
     vibrate([300, 150, 300, 150, 600]);
 }
 
@@ -1096,9 +1098,6 @@ closeFinish.addEventListener("click", () => {
     switchView('history');
 });
 
-/* =========================================================
-   GESTION DE L'HISTORIQUE
-========================================================= */
 function saveToHistory(totalRounds) {
     const history = JSON.parse(localStorage.getItem('amrap_history') || '[]');
     const now = new Date();
@@ -1136,7 +1135,6 @@ function renderHistory() {
     `).join('');
 }
 
-// Lancement au démarrage
 initSettingsUI();
 updateUI();
 </script>
